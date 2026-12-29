@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Elementals Regime</title><meta name="theme-color" content="#14101a">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="style.css?v=099e">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+</head><body>
+<canvas id="gl"></canvas>
+<div id="loading">ELEMENTALS REGIME<small>loading…</small></div>
+
+<div id="hud">
+  <div id="topc"><div id="rnd">ROUND 1 · BEST OF 3</div><div id="pips"></div><div id="timer">90</div></div>
+  <div id="cross"><i></i></div>
+  <div id="foebar"><i></i></div><div id="foename"></div><div id="toast"></div>
+  <div id="stat">
+    <div id="lv">LV 23</div>
+    <div class="bar hp"><i id="hpf"></i><b id="hpt">150 / 150</b></div>
+    <div class="bar flow"><i id="flf"></i><b><span id="flt">100%</span> <em id="low"></em></b></div>
+  </div>
+  <div id="abs">
+    <button class="ab" data-btn="lmb"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="9" width="12" height="9" rx="3"/><path d="M9 9V6.5M12 9V5.5M15 9V6.5"/></svg></i><small>LMB</small><em></em></button>
+    <button class="ab" data-btn="rmb"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="12" r="4"/><path d="M3 9h7M2 12h6M3 15h7"/></svg></i><small>RMB</small><em></em></button>
+    <button class="ab" data-btn="q"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20L7.5 8 12 20l4.5-15L21 20"/></svg></i><small>Q</small><em></em></button>
+    <button class="ab" data-btn="e"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg></i><small>E</small><em></em></button>
+    <button class="ab" data-btn="dash"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l6 6-6 6M13 6l6 6-6 6"/></svg></i><small>SHIFT</small><em></em></button>
+    <button class="ab" data-btn="c"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c4 0 6-2 8-6s4-6 8-6M15 5.5h5V10"/></svg></i><small>C</small><em></em></button>
+    <button class="ab" data-btn="f"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.3 6.2 6.2 2.3-6.2 2.3L12 19.5l-2.3-6.2L3.5 11l6.2-2.3z"/></svg></i><small>F</small><em></em></button>
+    <button class="ab" data-btn="r"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4a9 9 0 100 16 7 7 0 010-16z"/></svg></i><small>R</small><em></em></button>
+  </div>
+  <button id="jumpbtn" class="tb" data-btn="jump" aria-label="Jump"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg></button>
+  <button id="gunbtn" class="tb" data-btn="gun" aria-label="Swap rifle / powers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h14l2-2h4v4h-3l-1 2h-4l-1 3H8l1-3H5l-1-2H2z"/></svg></button>
+  <span id="glyphs"></span>
+  <div id="banner"></div>
+  <button id="btnPause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+  <div id="joyzone"></div><div id="joybase"><div id="joyknob"></div></div>
+</div>
+
+<div id="menu" class="show">
+  <div class="panel">
+    <h1>ELEMENTALS REGIME</h1><p class="sub">open-world elemental shooter · 4 elements · v0.1.0 (first slice)</p>
+    <div id="els"><button class="el" data-el="earth"><b>EARTH</b><i>rock · walls · weight</i></button><button class="el" data-el="fire"><b>FIRE</b><i>flame · speed · burst</i></button><button class="el" data-el="water"><b>WATER</b><i>flow · slide · wave</i></button><button class="el" data-el="wind"><b>WIND</b><i>blade · glide · storm</i></button></div>
+    <div id="prog"></div><div id="stances"></div>
+    <div id="abilList"></div>
+    <div id="diffs"></div>
+    <button id="play">ENTER THE ISLAND</button>
+    <button id="btnOnline" data-n="" style="display:none">ONLINE · PLAY FRIENDS</button>
+    <button id="btnTune">TUNE FEEL (sliders)</button>
+    <p class="keys">WASD move · Mouse look · LMB fire rifle · RMB aim · R reload · X swap rifle / fists · Q E C F powers · SHIFT dash · Space jump (again in air = somersault) · P pause. Follow the light beams to the 4 shrines, then face the Ember Warden. Touch: left stick moves, drag to look, GUN button swaps weapon.</p>
+  </div>
+</div>
+<div id="tune"><div class="tbox"><b>TUNE FEEL</b><div id="tuneList"></div><div class="trow"><button id="tuneReset">RESET</button><button id="tuneCopy">COPY</button><button id="tuneClose">DONE</button></div><textarea id="tuneOut" rows="2" readonly placeholder="Press COPY, then send me these numbers"></textarea></div></div>
+<div id="online"><div class="box wide">
+  <div id="olTabs"><button data-tab="acct">ACCOUNT</button><button data-tab="play">PLAYERS</button><button data-tab="rank">RANKING</button><button data-tab="chal">CHALLENGES</button><button id="olClose" aria-label="Close">✕</button></div>
+  <div id="olBody"></div><div id="olMsg"></div>
+</div></div>
+<div id="pause"><div class="box"><h2>Paused</h2><button id="resume">Resume</button><button id="quit">Quit to menu</button></div></div>
+<div id="over"><div class="box"><h2 id="overT"></h2><p id="overS"></p><button id="again">Rematch</button><button id="tomenu">Menu</button></div></div>
+<script src="netconfig.js"></script>
+<script type="module" src="app.js?v=010"></script>
+</body></html>
